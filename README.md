@@ -17,13 +17,13 @@
 ## What it does
 
 - **Library:** shows the files of the chats you tick, in one list, with search and filters.
-- **Drive:** your own folders. Move a file there and a copy goes to your own private Telegram channel. The original message stays where it is.
+- **Drive:** your own folders. Move a file there and a copy goes to your own private Telegram channel. The original message stays where it is. Only between two private channels of your own that you mark as Elite is a file moved instead of copied, after the new copy was checked.
 - **No delete button for your files:** the app never deletes a chat, a channel, or the last copy of a file.
 - **Backup of PC folders** to your channel, with versions (V1, V2, ...). For each folder you choose what happens when you delete a file on the PC: it goes to Trash in Drive, or it stays in Drive.
 - **Offline copies:** chosen Drive folders are also kept on your PC, in case the account is ever lost.
 - **Lists:** every sorted file with its links, as an Excel file and as a web page.
 - **Several devices** with the same account share their sorting.
-- **Web page** for phones and other computers in your own network or Tailscale (Ubuntu version).
+- **Web page** for your phone and other computers, through [Tailscale](https://tailscale.com) (Ubuntu version).
 
 | | |
 |---|---|
@@ -83,3 +83,5 @@ Both put their files in the folder `dist`.
 ## Licence
 
 Licensed under the [Apache License 2.0](LICENSE). See also [NOTICE](NOTICE). Parts made by others keep their own licences: [THIRD-PARTY.md](THIRD-PARTY.md).
+
+The name TeleSort and the TeleSort logo are not covered by this licence. Changed versions must use another name and logo. You may say that your version is based on TeleSort.
