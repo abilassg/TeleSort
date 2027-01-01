@@ -1,0 +1,17 @@
+# your own data: never upload these
+data/
+Data/
+.env
+*.session
+*.session-journal
+telegram-key.json
+list.db*
+*-list.json
+owner.jpg
+messages.txt
+
+# made by the build
+dist/
+windows/build/
+__pycache__/
+*.pyc
