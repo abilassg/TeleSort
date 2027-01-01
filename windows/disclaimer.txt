@@ -1,0 +1,11 @@
+TeleSort is an unofficial app. It uses the Telegram API and is not made, approved or supported by Telegram.
+
+Use it only for files you own or have permission to keep and share. You are responsible for following copyright law and the terms of Telegram.
+
+Telegram may limit or ban accounts under its own rules. Keep a second copy of important files.
+
+Do not use it for spam, for collecting other people's content in bulk, or for sharing pirated files.
+
+The app is free and comes as it is, without any warranty. The developer is not responsible for lost files, blocked accounts or misuse.
+
+Licence: Apache License 2.0. Parts made by others keep their own licences, in the folder licences.

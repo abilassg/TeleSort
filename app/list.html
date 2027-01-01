@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TeleSort list</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Manrope;src:url(@FONT@) format("woff2");font-weight:200 800}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111a22);--ink:light-dark(#101820,#eef4f8);--soft:light-dark(#50606e,#a3b4c2);--line:light-dark(#dbe3e9,#2a3844);--blue:light-dark(#1767a6,#6dbbf3);--band:light-dark(#1767a6,#0f4470);--side:light-dark(#f3f7fa,#0c141b);--pick:light-dark(#dcecf8,#1d3d57);--gold:light-dark(#a96b00,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}ul{margin:0;padding:0;list-style:none}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}:focus-visible{outline:3px solid var(--gold);outline-offset:-2px}
+.bar{background:var(--band);color:#fff}.bar>div{display:flex;align-items:center;gap:10px;padding:10px 16px}.bar img{width:30px;height:30px}.bar b{font-size:18px;flex:1}.bar small{font-size:14px;text-align:right}
+.w{max-width:1120px;margin:auto}.top{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.pa{display:flex;align-items:center;overflow-x:auto;white-space:nowrap;padding:4px 10px 0;scrollbar-width:none}.pa::-webkit-scrollbar{display:none}.pa button{min-height:44px;padding:0 6px;color:var(--soft);flex:none}.pa button:last-child{color:var(--ink);font-weight:700;font-size:18px}.pa em{font-style:normal;color:var(--soft);flex:none}
+.fl{display:flex;gap:8px;padding:6px 16px 10px}.fl label{flex:1;position:relative}.fl label svg{position:absolute;left:12px;top:12px;color:var(--soft)}.fl input,.fl select{border:1px solid var(--line);border-radius:6px;background:var(--side);min-height:44px;padding:8px 10px;width:100%;font-size:16px}.fl input{padding-left:40px}.fl select{width:auto;max-width:190px;background:var(--bg)}
+@media(max-width:560px){.fl{flex-wrap:wrap}.fl label{flex:1 1 100%}.fl select{flex:1;max-width:none}.bar small{display:none}}
+.r{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:9px 16px;min-height:62px}.r>svg{color:var(--gold);width:24px;height:24px}.r .n{flex:1}.r .n b,.r .n a{font-weight:600;overflow-wrap:anywhere;color:inherit;text-decoration:none;display:block}.r .n a:hover{text-decoration:underline}.r small{color:var(--soft);font-size:14px;display:block}button.r{width:100%;text-align:left}button.r:hover,li.r:hover{background:var(--side)}
+.ty{width:42px;height:26px;border-radius:4px;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}.lk{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:46%}.lk a{border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}.lk a:hover{background:var(--pick)}.lk a:first-child{background:#1767a6;border-color:#1767a6;color:#fff;font-weight:700}
+@media(max-width:640px){li.r{flex-wrap:wrap}.lk{max-width:none;justify-content:flex-start;width:100%;padding-left:54px}}
+.no,.ft{padding:18px 16px;color:var(--soft);font-size:14px}
+@media print{.top{position:static}.fl{display:none}}
+</style></head><body>
+<header class="bar"><div class="w"><img src="@ICON@" alt=""><b>TeleSort</b><small id="up"></small></div></header>
+<div class="top"><div class="w"><nav class="pa" id="pa" aria-label="Folder path"></nav><div class="fl"><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5"/></svg><input type="search" id="q" placeholder="Search names, notes and tags" aria-label="Search"></label><select id="ty" aria-label="File type"></select><select id="so" aria-label="Sort by"><option value="n">Name</option><option value="d">Newest first</option><option value="mb">Largest first</option></select></div></div></div>
+<main class="w"><ul id="ls"></ul><p class="ft" id="ft"></p></main>
+<script id="data" type="application/json">@DATA@</script>
+<script>{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),ext=f=>f.e||'file',size=m=>m>=1024?(m/1024).toLocaleString('en-IN',{maximumFractionDigits:1})+' GB':m<.1?Math.max(1,Math.round(m*1024))+' KB':m.toFixed(1)+' MB',day=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),pl=n=>n.toLocaleString('en-IN')+' file'+(n==1?'':'s'),
+KIN={PDF:['pdf'],Photos:['jpg','jpeg','png','webp','heic'],Videos:['mp4','mkv','avi','mov','webm'],Office:['xlsx','xls','docx','doc','pptx','ppt','csv'],Drawings:['dwg','dxf'],Books:['epub','mobi','cbr','cbz'],Audio:['mp3','m4a']},kin=e=>Object.keys(KIN).find(k=>KIN[k].includes(e))||'Other',COL={PDF:'#b03a2e',Photos:'#2a7f86',Videos:'#8a2f5d',Office:'#1d7a45',Drawings:'#7a4f1d',Books:'#7a3fa0',Audio:'#7a3fa0',Other:'#50606e'},N=new Intl.Collator(undefined,{numeric:true});
+let at='',lim=300;$('up').textContent='Updated '+D.when;$('ty').innerHTML='<option value="">All types</option>'+[...new Set(D.files.map(f=>kin(ext(f))))].sort().map(k=>`<option>${k}</option>`).join('');
+const under=(p,a)=>!a||p==a||p.startsWith(a+'/'),links=f=>{const T=['Telegram',f.t],Y=['YouTube',f.y],G=['Google Drive',f.g],O=['Original',f.so];return(kin(ext(f))=='Videos'?[Y,T,G,O]:[T,Y,G,O]).filter(x=>/^https:\/\//.test(x[1]||''))};
+const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('ty').value,busy=q||t,A=at?at.split('/'):[];
+$('pa').innerHTML=['Drive',...A].map((x,i)=>`<button data-p="${esc(A.slice(0,i).join('/'))}">${esc(x)}</button>`).join('<em>/</em>');$('pa').scrollLeft=9999;
+let F=D.files.filter(f=>under(f.p,at)),H='';if(busy)F=F.filter(f=>(!t||kin(ext(f))==t)&&(!q||[f.n,f.o,f.x,f.k,f.p].join(' ').toLowerCase().includes(q)));else{const S=new Map;for(const f of F)if(f.p!=at){const k=f.p.slice(at?at.length+1:0).split('/')[0],s=S.get(k)||[0,0];s[0]++;s[1]+=f.mb;S.set(k,s)}
+H=[...S].sort((a,b)=>N.compare(a[0],b[0])).map(([k,s])=>`<li><button class="r" data-p="${esc((at?at+'/':'')+k)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="n"><b>${esc(k)}</b><small>${pl(s[0])}, ${size(s[1])}</small></span></button></li>`).join('');F=F.filter(f=>f.p==at)}
+const s=$('so').value;F.sort((a,b)=>s=='n'?N.compare(a.n,b.n):s=='d'?b.d.localeCompare(a.d):b.mb-a.mb);
+H+=F.slice(0,lim).map(f=>{const L=links(f),e=ext(f);return`<li class="r"><span class="ty" style="background:${COL[kin(e)]}">${esc(e.slice(0,4))}</span><span class="n">${L[0]?`<a href="${esc(L[0][1])}" target="_blank" rel="noopener">${esc(f.n)}</a>`:`<b>${esc(f.n)}</b>`}<small>${day(f.d)}, ${size(f.mb)}${busy?', '+esc(f.p.replaceAll('/',' / ')):''}</small>${f.x?`<small>Note: ${esc(f.x)}</small>`:''}</span><span class="lk">${L.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</span></li>`}).join('');
+if(F.length>lim)H+=`<li><button class="r" data-more="1"><span class="n"><b>Show more</b><small>${pl(F.length-lim)} left</small></span></button></li>`;
+$('ls').innerHTML=H||'<li class="no">No file matches.</li>';$('ft').textContent=`${pl(D.files.length)} sorted, ${size(D.files.reduce((a,f)=>a+f.mb,0))}. Updated ${D.when}. This page works without the app. Links need internet, and Telegram links open only for members of the channel. Designed by abilassg.`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-more]');if(!b)return;if(b.dataset.more)lim+=600;else{at=b.dataset.p;lim=300;$('q').value='';$('ty').value='';scrollTo(0,0)}draw()});
+['q','ty','so'].forEach(i=>$(i).addEventListener('input',()=>{lim=300;draw()}));draw();
+}</script></body></html>

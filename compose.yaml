@@ -1,0 +1,51 @@
+name: telesort
+services:
+  telesort:
+    build: .
+    image: telesort:2.8
+    container_name: telesort
+    restart: unless-stopped          # starts again after a reboot or power cut
+    user: "${APP_UID}:${APP_GID}"    # runs as you, not as root
+    environment:
+      TZ: "${TZ}"
+      DATA: /data
+      NAME: "${NAME}"                 # shown on your other computer
+      DOWNLOADS: "${DOWNLOADS}"
+      PLACES: "/mnt:/media"
+      HOMEDIR: "${HOMEDIR}"           # folders for backup can be chosen in here
+      SELF: "${SELF}"
+    volumes:
+      - type: bind
+        source: ./data               # your list and the Telegram sign-in
+        target: /data
+        bind: { create_host_path: false }
+      - type: bind
+        source: "${HOMEDIR}"         # your files, for backup. They can only be read
+        target: "${HOMEDIR}"
+        read_only: true
+        bind: { create_host_path: false }
+      - type: tmpfs                  # the folder of this app stays hidden from the backup
+        target: "${SELF}"
+      - type: bind
+        source: "${DOWNLOADS}"       # your Downloads folder
+        target: "${DOWNLOADS}"
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt                 # other drives, also when they are connected later
+        target: /mnt
+        bind: { create_host_path: false, propagation: "${SHARE}" }
+      - type: bind
+        source: /media
+        target: /media
+        bind: { create_host_path: false, propagation: "${SHARE}" }
+    ports:
+      - "127.0.0.1:${SITE_PORT}:8095"  # the web page, shared only through Tailscale
+      - "127.0.0.1:${APP_PORT}:8096"   # the app, only on this computer
+    init: true
+    read_only: true
+    tmpfs: [ "/tmp:mode=1777" ]
+    cap_drop: [ ALL ]
+    security_opt: [ "no-new-privileges:true" ]
+    mem_limit: 1g
+    stop_grace_period: 20s
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "3" } }

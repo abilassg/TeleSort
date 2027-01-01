@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeleSort</title>
+<link rel="icon" href="/f/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/f/icon.png">
+<link rel="manifest" href="/f/manifest.json" crossorigin="use-credentials">
+<meta name="theme-color" content="#1767a6">
+<link rel="stylesheet" href="/f/app.css">
+</head>
+<body>
+<header class="mode"><button id="menuBtn" class="ic" aria-label="Menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1><button id="home" title="Go to the first page"><img src="/f/icon.png" alt="" width="30" height="30">TeleSort</button></h1><span id="ur"></span><span id="me"></span></header>
+<div class="shell" id="shell"><div class="shade" id="shade"></div><aside class="side" id="side" hidden></aside><main class="pg" id="pg"></main></div>
+<nav id="wn" aria-label="Pages" hidden></nav>
+<aside class="det" id="det" hidden aria-label="File details"></aside>
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="toast" id="toast" role="status" hidden><span id="tt"></span><button id="tu">Undo</button></div>
+<dialog id="dlg" aria-labelledby="dt"><form id="df"><h2 id="dt"></h2><p id="dn"></p><div id="dfs"></div><p class="err" id="de" role="alert"></p><div class="row"><button class="btn main" id="dok"></button><button class="btn" id="dno" type="button">Cancel</button></div></form></dialog>
+<dialog id="pv" aria-labelledby="pvt"><div class="pt"><h2 id="pvt"></h2><small id="pvn"></small><button class="ic" id="pvx" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pi" id="pvi"></div><div class="pf"><div id="pvs"></div><button class="btn" id="pvp">Previous</button><button class="btn" id="pvq">Next</button><button class="btn" id="pvg" type="button">Download</button><button class="btn" id="pvb" type="button">Open</button><a class="btn" id="pvo" target="_blank" rel="noopener noreferrer">Open</a><button class="btn" id="pvz">Move to Trash</button><button class="btn main" id="pvm"></button></div></dialog>
+<dialog id="go" aria-labelledby="got"><div class="vh"><h2 id="got"></h2><button class="ic" id="gox" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="gon"></p><div id="gol"></div></dialog>
+<dialog id="lo" aria-labelledby="lot"><div class="vh"><h2 id="lot"></h2><button class="ic" id="lox" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="lop"></div><div id="loc" role="group" aria-label="Colour"></div><div id="loi" role="group" aria-label="Icon"></div><div class="pb"><div class="pc"></div><button class="btn" id="loq" type="button">Cancel</button><button class="btn main" id="lok" type="button">Save</button></div></dialog>
+<dialog id="sn" aria-labelledby="snt"><div class="vh"><h2 id="snt"></h2><button class="ic" id="snx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="snn"></p><ul id="snl"></ul><p class="err" id="sne" role="alert"></p><div class="pb"><div class="pc"></div><button class="btn" id="snq" type="button">Cancel</button><button class="btn main" id="snk" type="button"></button></div></dialog>
+<dialog id="pk" aria-labelledby="pt"><div class="ph"><h2 id="pt"></h2><p id="pn"></p><div class="pr"><nav class="crumb" id="pp" aria-label="Folder path"></nav><input type="search" id="pq" placeholder="Search folders" aria-label="Search folders"><button class="btn" id="pnew" type="button">New folder</button></div><form class="pr" id="pf" hidden><input id="pi" placeholder="New folder name" aria-label="New folder name" autocomplete="off" style="flex:1 1 180px"><button class="btn main">Create</button></form></div><div class="pm"><div class="ps" id="ps"></div><div class="pl" id="pl"></div></div><div class="pb"><div class="pc" id="pc"></div><span class="err" id="pe" role="alert"></span><button class="btn" id="pno" type="button">Cancel</button><button class="btn main" id="pok" type="button"></button></div></dialog>
+<dialog id="cv" aria-labelledby="cvt"><div class="vh"><h2 id="cvt"></h2><button class="ic" id="cvx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cvf"><label>Posting order<select id="cvo"><option value="photo">Photo first, then the book</option><option value="book">Book first, then the photo</option></select></label><label>Posted within<select id="cvg"><option value="600">10 minutes</option><option value="1800">30 minutes</option><option value="7200">2 hours</option><option value="86400">1 day</option></select></label><label>Cover photos<select id="cva"><option value="0">Keep together with the book</option><option value="1">Name them and move to Trash</option></select></label></div><ul id="cvl"></ul><p class="err" id="cve" role="alert"></p><div class="pb"><div class="pc"><b id="cvc" role="status"></b></div><button class="btn" id="cvq" type="button">Cancel</button><button class="btn main" id="cvk" type="button">Apply</button></div></dialog>
+<dialog id="fs" aria-labelledby="fst"><div class="vh"><h2 id="fst">Place for downloads</h2><button class="ic" id="fsx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="fsp" id="fsp"></p><ul id="fsl"></ul><p class="err" id="fse" role="alert"></p><div class="pb"><div class="pc"><span id="fsn"></span></div><button class="btn" id="fsq" type="button">Cancel</button><button class="btn main" id="fsk" type="button">Use this folder</button></div></dialog>
+<dialog id="nj" aria-labelledby="njt"><div class="vh"><h2 id="njt"></h2><button class="ic" id="njx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="njb"></div><div class="pb"><div class="pc"><b id="njc" role="status"></b><span class="err" id="nje" role="alert"></span></div><button class="btn" id="njq" type="button">Back</button><button class="btn main" id="njk" type="button"></button></div></dialog>
+<dialog id="vd" aria-labelledby="vdt"><div class="vh"><h2 id="vdt"></h2><button class="ic" id="vdx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul id="vdl"></ul></dialog>
+<dialog id="sh" aria-label="Choices"><div id="shb"></div></dialog>
+<script src="/f/app.js"></script>
+</body>
+</html>

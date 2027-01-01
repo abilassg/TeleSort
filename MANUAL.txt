@@ -1,0 +1,121 @@
+TELESORT 2.8
+Designed by abilassg
+Unofficial app that uses the Telegram API. Not affiliated with Telegram. Please read the Disclaimer in README.md, or in the app: Settings, This computer.
+
+INSTALL OR UPDATE
+  bash install.sh
+  Everything goes in ~/docker/telesort. Updating keeps your list and sign-in.
+
+ADDRESSES
+  On this computer:          http://localhost:8098
+  On your Tailscale devices: http://<name of this computer>:8095
+  Never share port 8098 through Tailscale. It is the settings side.
+  If a port was busy, the installer chose another. See the file .env
+
+THE PROGRAM AND THE WEB PAGE
+  The program on this computer has every feature. The web page for your phone and other computers has two pages,
+  Drive and Telegram library: find, open, download, move, rename, Trash, restore, new folder, undo.
+
+SHARE THE WEB PAGE      sudo tailscale serve --bg --http=8095 http://127.0.0.1:8095
+STOP SHARING            sudo tailscale serve --http=8095 off
+
+COMMANDS (first: cd ~/docker/telesort)
+  See messages          docker compose logs --tail 50
+  Stop                  docker compose stop
+  Start                 docker compose start
+  Do not use "down -v" or "prune" on this computer. They can remove other apps.
+  Forgotten password    docker compose exec telesort python /app/main.py password
+                        It asks for a new one, for the web page and for the lock.
+
+YOUR DATA (folder data)
+  list.db               your folders, names, tags and links
+  list-copies           a copy of the list for each of the last 7 days
+  telegram.session      your Telegram sign-in. Never copy or send this file to anyone
+  telegram-key.json     your Telegram key. The same applies
+  pictures              small previews, made again when needed
+
+DOWNLOADS
+  Saved in "TeleSort" inside your Downloads folder. Change it in Settings, This computer.
+  One file goes directly there. Several files go in a folder with their folder's name.
+  On the page Transfers, Delete from this computer removes only that download. The file stays in Telegram and Drive.
+  The app can write only in Downloads, /mnt and /media, and uses only the folder "TeleSort" there.
+
+  Every download has the name you gave the file. In the Telegram app itself the old name stays,
+  because Telegram cannot rename a file that is already uploaded.
+
+UPLOAD
+  Drop files or folders on a folder in Drive, or press New there. In Library it works in
+  your Elite channels: open one and drop them there.
+  They go straight to Telegram. Nothing is copied on this computer. Keep the window open until they are done.
+  A file larger than 1.9 GB is sent in parts and shown as one file. A download joins the parts again.
+  Such a file is copied, not moved, between Elite channels: the old copy stays.
+
+CHECKS (Settings, Checks)
+  Telegram chats every 15 minutes, backup folders every 5 minutes, missing files once a day. You can change each one,
+  only for this computer. All times count from 12:00 am, and the page shows the next time. Sync now checks the chats
+  and the backup folders at once and does not move the next time. If the computer was off, a missed check runs at the
+  next start. Backup folders are not checked while files are being uploaded.
+
+OFFLINE COPIES (Settings, Backup, or the menu of a folder in Drive)
+  If your Telegram account is ever lost or banned, files that are only in Telegram are lost too. For the Drive folders
+  you choose, every file is also kept on this computer: in the downloads place, TeleSort / Offline copy, in the same folders.
+  New, renamed and moved files follow. A file that leaves Drive keeps its copy. About 5 GB of the disk always stays free.
+  It is a setting of this computer only. For important files choose an external drive in Settings, This computer, Downloads.
+  After a lost account: sign in with the new one. TeleSort then offers a new, empty list (the old list stays in the folder
+  data under another name), and Settings, Backup offers to put the offline copies back into Drive. The folders and names
+  come back. Tags, notes and links do not, but they are in the Excel file.
+  Excel file on this computer: TeleSort list.xlsx, once a day when something changed. Switch it off in Settings, Lists.
+
+BACKUP FOLDERS (Settings, Backup)
+  Pick one or more folders on this computer, and a place in Drive for each.
+  A backed-up file shows V1 beside its channel. A changed file becomes V2, V3 and so on. Press it to see all versions. If only its date changed,
+  no new version is made.
+  Each folder has one of two types. You can change it at any time; what was deleted before stays where it is.
+    Working backup      A file you delete on the computer goes to Trash in Drive with its old path. If its message is
+                        deleted in Telegram while the file is still on the computer, it is backed up again.
+    Back up and forget  A file you delete on the computer stays in its folder in Drive. Good for photos: you can free space.
+                        A new photo with the name of a deleted one is saved as a separate photo.
+                        Before you delete, wait until the folder shows no waiting files. Telegram then has the only copy.
+  Renamed on the computer: the file follows in Drive, and the old name is noted in Trash. If a whole folder was
+  renamed, its files follow in Drive. If the folder or its drive is away, nothing changes.
+  A file you take out of Drive, or put in Trash yourself, is not backed up again.
+  Left out: hidden files, empty files, shortcuts, unfinished downloads, and the folders of this app.
+  The app can read your home folder, /mnt and /media for this. It cannot write there, except in the places for downloads.
+  It is meant for normal folders. For databases or virtual machines that are running, use their own backup.
+
+RENAME WITH AI (off until you switch it on in Settings, This computer)
+  The rules of Telegram do not allow giving data from Telegram to an AI unless everyone it belongs to agrees.
+  Use it only for your own files.
+  Open a folder or tick files, press Rename with AI and copy the list. Give it to any AI, and paste its reply.
+  You see every new name before it is applied, and Undo takes it back. The app itself sends nothing to an AI.
+
+EXCEL AND WEB PAGE LIST
+  Drive, then Download list. Every sorted file with its folder and links. The latest two are also in your private channel,
+  one pair for all your devices, checked every 15 minutes. You can switch this off in Settings, Lists.
+
+YOUR SAVED LIST IN TELEGRAM
+  The app makes one private channel, "<your name>'s TeleSort". Each computer has one file there:
+  Device 01 - TeleSort.json, Device 02 - TeleSort.json and so on. Please do not delete them.
+
+TWO COMPUTERS WITH THE SAME ACCOUNT
+  Install it on the second one, sign in, and choose Bring it back. From then on both read each other's changes
+  in turn, every 15 minutes. For each file the latest change stays. Save now, in Settings, Lists, does it at once.
+  Install the same version on all your computers.
+
+ELITE CHANNELS (Settings, Channels)
+  A private channel you made and ticked. Other people you trust may be in it. From one Elite channel to another a file is moved:
+  the new copy is made, then Telegram is asked whether the very same file is there, and only then the old one goes.
+  Everywhere else the old copy stays. Elite switches itself off if the channel becomes public, deletes its
+  messages by itself, or is no longer yours.
+
+TRASH
+  Every file in Trash stays in Telegram. Clear Trash empties only the list. A file you delete yourself in Telegram
+  leaves the list by itself.
+
+WHAT IT NEVER DOES
+  It never lists, copies or downloads messages that disappear by themselves (view once, or deleted by a timer).
+  It never deletes a chat or a channel, and never the last copy of a file.
+  It removes a message in Telegram in two cases only: the old place of a file moved between two Elite channels,
+  and, once, its own old list file in Saved Messages.
+
+Licence: Apache 2.0, see LICENSE and NOTICE. Parts by others keep their own licences, see THIRD-PARTY.md.
